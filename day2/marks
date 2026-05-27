@@ -1,0 +1,36 @@
+#include <iostream>
+#include <string>
+using namespace std;
+class Student {
+public:
+string name;
+int marks;
+Student() { name="Unknown";marks=0; }
+Student(string n,int m) { name=n;marks=m; }
+void display() {
+cout<<name<<":"<<marks<<endl;
+}
+};
+int main() {
+Student batch1[3]= {
+Student("niiru",66),
+Student("prajju",66),
+Student(" mohu",66)
+};
+cout << "Batch 1 (stack array):" << endl;
+for(int i=0;i<3;i++){
+batch1[i].display();
+}
+Student\* batch2=new Student[3] {
+Student("pavan",88),
+Student("mohan",88),
+Student("prajwal",88)
+};
+cout <<"\nBatch 2 (Heap array):"<< endl;
+for (int i = 0;i<3; i++) {
+batch2[i].display();
+
+}
+delete[]batch2;
+return 0;
+}
